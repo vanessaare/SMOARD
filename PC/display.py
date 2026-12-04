@@ -188,11 +188,7 @@ class BalanceDisplay:
 
         self.screen.fill(BACKGROUND)
 
-        pygame.draw.rect(
-            self.screen, CARD,
-            (15, 15, self.width - 30, self.height - 30),
-            border_radius=18
-        )
+        
 
         self.draw_text(
             "LEVEL 2 - CATCH THE TARGET",
@@ -245,18 +241,18 @@ class BalanceDisplay:
         # --------------------------------
         # ZIELPOSITION
         # --------------------------------
-
-        target_roll, target_pitch = level.get_target_position()
-
         scale = radius / level.max_tilt
+        
+        if state in ("RUNNING", "SUCCESS"):
+            target_roll, target_pitch = level.get_target_position()
 
-        target_x = center_x + target_roll * scale
-        target_y = center_y - target_pitch * scale
+            target_x = center_x + target_roll * scale
+            target_y = center_y - target_pitch * scale
 
-        pygame.draw.circle(
-            self.screen, GREEN,
-            (int(target_x), int(target_y)), 13
-        )
+            pygame.draw.circle(
+                self.screen, GREEN,
+                (int(target_x), int(target_y)), 13
+            )
 
         # --------------------------------
         # BEWEGUNGSSPUR
@@ -329,11 +325,7 @@ class BalanceDisplay:
 
         progress = level.get_hold_progress()
 
-        pygame.draw.rect(
-            self.screen, GREEN,
-            (bar_x, bar_y, int(bar_width * progress), bar_height),
-            border_radius=7
-        )
+        
 
         # --------------------------------
         # BUTTONS

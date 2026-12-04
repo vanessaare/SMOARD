@@ -30,8 +30,8 @@ class Game:
         self.running = True
 
         # Sensorwerte (vorerst simuliert)
-        self.left = 50
-        self.right = 50
+        self.roll = 0.0
+        self.pitch = 0.0
 
     # --------------------------------
     # LEVEL AUSWÄHLEN
@@ -62,24 +62,25 @@ class Game:
 
     def back_to_menu(self):
 
+        if self.current_level == self.level2:
+            self.level2.reset()
+
         self.current_level = None
-
-        self.left = 50
-        self.right = 50
-
+        self.roll = 0.0
+        self.pitch = 0.0
         self.state = "MENU"
 
     # --------------------------------
     # SENSORWERTE
     # --------------------------------
 
-    def update_sensors(self):
+    def update_sensors(self, dt):
 
         # Aktuell simulierte Werte
         # Später werden hier die FSR-Werte eingelesen
 
-        self.left = 50
-        self.right = 50
+        self.roll = 0.0
+        self.pitch = 0.0
 
     # --------------------------------
     # SPIELLOGIK
@@ -91,8 +92,8 @@ class Game:
             return
 
         self.current_level.update(
-            self.left,
-            self.right,
+            self.roll,
+            self.pitch,
             dt
         )
 
@@ -174,13 +175,14 @@ class Game:
             )
 
             self.display.draw_level1(
-                self.left,
-                self.right,
+                self.level1.roll,
+                self.level1.pitch,
                 progress,
                 self.level1.elapsed_time,
                 self.level1.duration,
                 self.state
             )
+        
 
         elif self.current_level == self.level2:
 
@@ -201,7 +203,7 @@ class Game:
 
             self.handle_events()
 
-            self.update_sensors()
+            self.update_sensors(dt)
 
             self.update_game(dt)
 
