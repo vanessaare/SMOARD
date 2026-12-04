@@ -1,3 +1,4 @@
+
 import pygame
 import math
 
@@ -44,11 +45,23 @@ class BalanceDisplay:
         self.button_font = pygame.font.SysFont(
             "Arial", 18, bold=True
         )
+        self.logo_font = pygame.font.SysFont(
+            "Arial", 55, bold=True
+        )
 
-        # Buttonpositionen
+        # Buttonpositionen Level 1
         self.abort_button = pygame.Rect(370, 550, 160, 42)
         self.restart_button = pygame.Rect(350, 550, 200, 42)
         self.start_button = pygame.Rect(350, 550, 200, 42)
+
+        # Menü-Buttons
+        self.level1_button = pygame.Rect(250, 280, 400, 75)
+        self.level2_button = pygame.Rect(250, 410, 400, 75)
+
+        # Zurück-Buttons
+        self.back_button = pygame.Rect(350, 530, 200, 45)
+        self.menu_button = pygame.Rect(350, 550, 200, 42)
+
     # --------------------------------
     # Text zeichnen
     # --------------------------------
@@ -60,15 +73,13 @@ class BalanceDisplay:
         self.screen.blit(surface, rect)
 
     # --------------------------------
-    # Hauptanzeige
+    # Level-Auswahlmenü
     # --------------------------------
 
-    def draw(self, left, right, progress, elapsed,
-             duration, state):
+    def draw_menu(self):
 
         self.screen.fill(BACKGROUND)
 
-        # Äußerer Rahmen
         pygame.draw.rect(
             self.screen,
             CARD,
@@ -76,16 +87,99 @@ class BalanceDisplay:
             border_radius=18
         )
 
-        # Überschrift
+        self.draw_text(
+            "SMOARD",
+            self.logo_font,
+            WHITE,
+            self.width // 2,
+            130
+        )
+
+        self.draw_text(
+            "CHOOSE YOUR LEVEL",
+            self.title_font,
+            GREY,
+            self.width // 2,
+            205
+        )
+
+        self.draw_button(
+            self.level1_button,
+            "BALANCE HOLD",
+            GREEN_DARK
+        )
+
+        self.draw_button(
+            self.level2_button,
+            "LEVEL 2",
+            DARK_GREY
+        )
+
+        pygame.display.flip()
+
+    # --------------------------------
+    # Level 2 Platzhalter
+    # --------------------------------
+
+    def draw_level2(self):
+
+        self.screen.fill(BACKGROUND)
+
+        pygame.draw.rect(
+            self.screen,
+            CARD,
+            (15, 15, self.width - 30, self.height - 30),
+            border_radius=18
+        )
+
+        self.draw_text(
+            "LEVEL 2",
+            self.title_font,
+            WHITE,
+            self.width // 2,
+            150
+        )
+
+        self.draw_text(
+            "COMING SOON",
+            self.percent_font,
+            GREEN,
+            self.width // 2,
+            280
+        )
+
+        self.draw_button(
+            self.back_button,
+            "ZURÜCK",
+            GREEN_DARK
+        )
+
+        pygame.display.flip()
+
+    # --------------------------------
+    # Hauptanzeige Level 1
+    # --------------------------------
+
+    def draw(self, left, right, progress, elapsed,
+             duration, state):
+
+        self.screen.fill(BACKGROUND)
+
+        pygame.draw.rect(
+            self.screen,
+            CARD,
+            (15, 15, self.width - 30, self.height - 30),
+            border_radius=18
+        )
+
         self.draw_text(
             "LEVEL 1 - BALANCE HOLD",
             self.title_font,
             WHITE,
             self.width // 2,
             48
-
         )
-        # Hauptpanel
+
         pygame.draw.rect(
             self.screen,
             PANEL,
@@ -101,7 +195,6 @@ class BalanceDisplay:
             150
         )
 
-        # Linke und rechte Belastungsanzeige
         self.draw_side(
             90, 220, 180, 145, left, "LINKS"
         )
@@ -110,7 +203,6 @@ class BalanceDisplay:
             630, 220, 180, 145, right, "RECHTS"
         )
 
-        # Runde Uhr in der Mitte
         self.draw_clock(
             self.width // 2,
             290,
@@ -118,7 +210,6 @@ class BalanceDisplay:
             progress
         )
 
-        # Aktuelle Sekunde unter der Uhr
         current_second = min(int(elapsed), duration)
 
         self.draw_text(
@@ -145,7 +236,6 @@ class BalanceDisplay:
             485
         )
 
-        # Spielzustand und Buttons
         if state == "WAITING":
 
             self.draw_button(
@@ -154,6 +244,11 @@ class BalanceDisplay:
                 GREEN_DARK
             )
 
+            self.draw_button(
+                self.menu_button,
+                "ZURÜCK ZUM MENÜ",
+                DARK_GREY
+            )
 
         elif state == "RUNNING":
 
@@ -162,6 +257,8 @@ class BalanceDisplay:
                 "ABBRECHEN",
                 RED
             )
+
+            # Zurück zum Menü während des Spiels nicht anzeigen
 
         elif state == "SUCCESS":
 
@@ -179,6 +276,12 @@ class BalanceDisplay:
                 GREEN_DARK
             )
 
+            self.draw_button(
+                self.menu_button,
+                "ZURÜCK ZUM MENÜ",
+                DARK_GREY
+            )
+
         pygame.display.flip()
 
     # --------------------------------
@@ -194,7 +297,6 @@ class BalanceDisplay:
             border_radius=15
         )
 
-        # Prozentzahl
         self.draw_text(
             f"{value:.0f} %",
             self.percent_font,
@@ -203,7 +305,6 @@ class BalanceDisplay:
             y + 40
         )
 
-        # Balkenhintergrund
         bar_y = y + 75
         bar_height = 55
 
@@ -214,7 +315,6 @@ class BalanceDisplay:
             border_radius=8
         )
 
-        # Balkenfüllung
         fill_width = int(
             (width - 30) * max(0, min(value / 100, 1))
         )
@@ -228,7 +328,6 @@ class BalanceDisplay:
                 border_radius=8
             )
 
-        # Beschriftung
         self.draw_text(
             label,
             self.normal_font,
@@ -245,7 +344,6 @@ class BalanceDisplay:
 
         center = (center_x, center_y)
 
-        # Äußerer Kreis
         pygame.draw.circle(
             self.screen,
             DARK_GREY,
@@ -261,7 +359,6 @@ class BalanceDisplay:
             4
         )
 
-        # Markierungen für die 10 Sekunden
         for i in range(10):
 
             angle = -math.pi / 2 + i * (2 * math.pi / 10)
@@ -280,7 +377,6 @@ class BalanceDisplay:
                 3
             )
 
-        # Zeiger
         angle = -math.pi / 2 + progress * 2 * math.pi
 
         hand_length = radius - 27
