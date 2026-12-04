@@ -184,8 +184,7 @@ class BalanceDisplay:
     # Hauptanzeige Level 2
     # --------------------------------
 
-    def draw_level2(self, left, right, target,
-                    targets_caught, number_of_targets, state):
+    def draw_level2(self, level, state):
 
         self.screen.fill(BACKGROUND)
 
@@ -198,47 +197,147 @@ class BalanceDisplay:
         self.draw_text(
             "LEVEL 2 - CATCH THE TARGET",
             self.title_font, WHITE,
-            self.width // 2, 48
+            self.width // 2, 45
         )
+
+        # --------------------------------
+        # BOARD-KREIS
+        # --------------------------------
+
+        center_x = self.width // 2
+        center_y = 285
+        radius = 175
+
+        pygame.draw.circle(
+            self.screen, PANEL,
+            (center_x, center_y), radius
+        )
+
+        pygame.draw.circle(
+            self.screen, GREY,
+            (center_x, center_y), radius, 3
+        )
+
+        # Hilfskreise
+        pygame.draw.circle(
+            self.screen, DARK_GREY,
+            (center_x, center_y), radius // 2, 1
+        )
+
+        pygame.draw.circle(
+            self.screen, DARK_GREY,
+            (center_x, center_y), radius * 3 // 4, 1
+        )
+
+        # Achsen
+        pygame.draw.line(
+            self.screen, DARK_GREY,
+            (center_x - radius, center_y),
+            (center_x + radius, center_y), 1
+        )
+
+        pygame.draw.line(
+            self.screen, DARK_GREY,
+            (center_x, center_y - radius),
+            (center_x, center_y + radius), 1
+        )
+
+        # --------------------------------
+        # ZIELPOSITION
+        # --------------------------------
+
+        target_roll, target_pitch = level.get_target_position()
+
+        scale = radius / level.max_tilt
+
+        target_x = center_x + target_roll * scale
+        target_y = center_y - target_pitch * scale
+
+        pygame.draw.circle(
+            self.screen, GREEN,
+            (int(target_x), int(target_y)), 13
+        )
+
+        # --------------------------------
+        # BEWEGUNGSSPUR
+        # --------------------------------
+
+        history = level.get_history()
+
+        points = []
+
+        for roll, pitch in history:
+
+            x = center_x + roll * scale
+            y = center_y - pitch * scale
+
+            points.append((int(x), int(y)))
+
+        if len(points) > 1:
+
+            pygame.draw.lines(
+                self.screen, GREY,
+                False, points, 3
+            )
+
+        # --------------------------------
+        # AKTUELLE POSITION
+        # --------------------------------
+
+        roll, pitch = level.get_board_position()
+
+        current_x = center_x + roll * scale
+        current_y = center_y - pitch * scale
+
+        pygame.draw.circle(
+            self.screen, WHITE,
+            (int(current_x), int(current_y)), 10
+        )
+
+        pygame.draw.circle(
+            self.screen, GREEN,
+            (int(current_x), int(current_y)), 13, 2
+        )
+
+        # --------------------------------
+        # INFORMATIONEN
+        # --------------------------------
+
+        self.draw_text(
+            f"Ziele: {level.targets_caught} / {level.number_of_targets}",
+            self.normal_font, WHITE,
+            self.width // 2, 490
+        )
+
+        self.draw_text(
+            f"Roll: {roll:.1f}°   Pitch: {pitch:.1f}°",
+            self.info_font, GREY,
+            self.width // 2, 520
+        )
+
+        # Haltefortschritt
+        bar_x = 300
+        bar_y = 545
+        bar_width = 300
+        bar_height = 15
 
         pygame.draw.rect(
-            self.screen, PANEL,
-            (30, 115, self.width - 60, 410),
-            border_radius=20
+            self.screen, DARK_GREY,
+            (bar_x, bar_y, bar_width, bar_height),
+            border_radius=7
         )
 
-        self.draw_text(
-            "TRIFF DEN ZIELWERT!",
-            self.title_font, WHITE,
-            self.width // 2, 150
+        progress = level.get_hold_progress()
+
+        pygame.draw.rect(
+            self.screen, GREEN,
+            (bar_x, bar_y, int(bar_width * progress), bar_height),
+            border_radius=7
         )
 
-        self.draw_side(90, 220, 180, 145, left, "LINKS")
-        self.draw_side(630, 220, 180, 145, right, "RECHTS")
-
-        self.draw_text(
-            f"{target} %",
-            self.percent_font, GREEN,
-            self.width // 2, 265
-        )
-
-        self.draw_text(
-            "GESUCHTER ANTEIL LINKS",
-            self.info_font, GREY,
-            self.width // 2, 310
-        )
-
-        self.draw_text(
-            f"Ziele getroffen: {targets_caught} / {number_of_targets}",
-            self.normal_font, WHITE,
-            self.width // 2, 385
-        )
-
-        self.draw_text(
-            "Toleranz: +/- 5 %  |  Ziel kurz halten",
-            self.info_font, GREY,
-            self.width // 2, 445
-        )
+        # --------------------------------
+        # BUTTONS
+        # --------------------------------
 
         if state == "WAITING":
 

@@ -185,11 +185,7 @@ class Game:
         elif self.current_level == self.level2:
 
             self.display.draw_level2(
-                self.left,
-                self.right,
-                self.level2.target,
-                self.level2.targets_caught,
-                self.level2.number_of_targets,
+                self.level2,
                 self.state
             )
 
