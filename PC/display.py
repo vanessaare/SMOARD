@@ -1,4 +1,3 @@
-
 import pygame
 import math
 
@@ -24,32 +23,16 @@ class BalanceDisplay:
 
         pygame.font.init()
 
-        self.title_font = pygame.font.SysFont(
-            "Arial", 25, bold=True
-        )
-        self.percent_font = pygame.font.SysFont(
-            "Arial", 38, bold=True
-        )
-        self.normal_font = pygame.font.SysFont(
-            "Arial", 20
-        )
-        self.info_font = pygame.font.SysFont(
-            "Arial", 17
-        )
-        self.small_font = pygame.font.SysFont(
-            "Arial", 13
-        )
-        self.timer_font = pygame.font.SysFont(
-            "Arial", 30, bold=True
-        )
-        self.button_font = pygame.font.SysFont(
-            "Arial", 18, bold=True
-        )
-        self.logo_font = pygame.font.SysFont(
-            "Arial", 55, bold=True
-        )
+        self.title_font = pygame.font.SysFont("Arial", 25, bold=True)
+        self.percent_font = pygame.font.SysFont("Arial", 38, bold=True)
+        self.normal_font = pygame.font.SysFont("Arial", 20)
+        self.info_font = pygame.font.SysFont("Arial", 17)
+        self.small_font = pygame.font.SysFont("Arial", 13)
+        self.timer_font = pygame.font.SysFont("Arial", 30, bold=True)
+        self.button_font = pygame.font.SysFont("Arial", 18, bold=True)
+        self.logo_font = pygame.font.SysFont("Arial", 55, bold=True)
 
-        # Buttonpositionen Level 1
+        # Buttons
         self.abort_button = pygame.Rect(370, 550, 160, 42)
         self.restart_button = pygame.Rect(230, 550, 180, 42)
         self.start_button = pygame.Rect(230, 550, 180, 42)
@@ -58,8 +41,7 @@ class BalanceDisplay:
         self.level1_button = pygame.Rect(250, 280, 400, 75)
         self.level2_button = pygame.Rect(250, 410, 400, 75)
 
-        # Zurück-Buttons
-        self.back_button = pygame.Rect(350, 530, 200, 45)
+        # Zurück zum Menü
         self.menu_button = pygame.Rect(450, 550, 220, 42)
 
     # --------------------------------
@@ -68,7 +50,7 @@ class BalanceDisplay:
 
     def draw_text(self, text, font, color, x, y):
 
-        surface = font.render(text, True, color)
+        surface = font.render(str(text), True, color)
         rect = surface.get_rect(center=(x, y))
         self.screen.blit(surface, rect)
 
@@ -81,77 +63,27 @@ class BalanceDisplay:
         self.screen.fill(BACKGROUND)
 
         pygame.draw.rect(
-            self.screen,
-            CARD,
+            self.screen, CARD,
             (15, 15, self.width - 30, self.height - 30),
             border_radius=18
         )
 
         self.draw_text(
-            "SMOARD",
-            self.logo_font,
-            WHITE,
-            self.width // 2,
-            130
+            "SMOARD", self.logo_font, WHITE,
+            self.width // 2, 130
         )
 
         self.draw_text(
-            "CHOOSE YOUR LEVEL",
-            self.title_font,
-            GREY,
-            self.width // 2,
-            205
+            "CHOOSE YOUR LEVEL", self.title_font, GREY,
+            self.width // 2, 205
         )
 
         self.draw_button(
-            self.level1_button,
-            "BALANCE HOLD",
-            GREEN_DARK
+            self.level1_button, "BALANCE HOLD", GREEN_DARK
         )
 
         self.draw_button(
-            self.level2_button,
-            "CATCH THE TARGET",
-            DARK_GREY
-        )
-
-        pygame.display.flip()
-
-    # --------------------------------
-    # Level 2 Platzhalter
-    # --------------------------------
-
-    def draw_level2(self):
-
-        self.screen.fill(BACKGROUND)
-
-        pygame.draw.rect(
-            self.screen,
-            CARD,
-            (15, 15, self.width - 30, self.height - 30),
-            border_radius=18
-        )
-
-        self.draw_text(
-            "CATCH THE TARGET",
-            self.title_font,
-            WHITE,
-            self.width // 2,
-            150
-        )
-
-        self.draw_text(
-            "COMING SOON",
-            self.percent_font,
-            GREEN,
-            self.width // 2,
-            280
-        )
-
-        self.draw_button(
-            self.back_button,
-            "ZURÜCK",
-            GREEN_DARK
+            self.level2_button, "CATCH THE TARGET", DARK_GREY
         )
 
         pygame.display.flip()
@@ -161,125 +93,183 @@ class BalanceDisplay:
     # --------------------------------
 
     def draw_level1(self, left, right, progress, elapsed,
-             duration, state):
+                    duration, state):
 
         self.screen.fill(BACKGROUND)
 
         pygame.draw.rect(
-            self.screen,
-            CARD,
+            self.screen, CARD,
             (15, 15, self.width - 30, self.height - 30),
             border_radius=18
         )
 
         self.draw_text(
             "LEVEL 1 - BALANCE HOLD",
-            self.title_font,
-            WHITE,
-            self.width // 2,
-            48
+            self.title_font, WHITE,
+            self.width // 2, 48
         )
 
         pygame.draw.rect(
-            self.screen,
-            PANEL,
+            self.screen, PANEL,
             (30, 115, self.width - 60, 410),
             border_radius=20
         )
 
         self.draw_text(
             "HALTE DAS GLEICHGEWICHT",
-            self.title_font,
-            WHITE,
-            self.width // 2,
-            150
+            self.title_font, WHITE,
+            self.width // 2, 150
         )
 
-        self.draw_side(
-            90, 220, 180, 145, left, "LINKS"
-        )
-
-        self.draw_side(
-            630, 220, 180, 145, right, "RECHTS"
-        )
+        self.draw_side(90, 220, 180, 145, left, "LINKS")
+        self.draw_side(630, 220, 180, 145, right, "RECHTS")
 
         self.draw_clock(
-            self.width // 2,
-            290,
-            50,
-            progress
+            self.width // 2, 290, 50, progress
         )
 
         current_second = min(int(elapsed), duration)
 
         self.draw_text(
-            str(current_second),
-            self.timer_font,
-            GREEN,
-            self.width // 2,
-            405
+            current_second, self.timer_font, GREEN,
+            self.width // 2, 405
         )
 
         self.draw_text(
-            "SEKUNDEN",
-            self.small_font,
-            GREY,
-            self.width // 2,
-            430
+            "SEKUNDEN", self.small_font, GREY,
+            self.width // 2, 430
         )
 
         self.draw_text(
-            "Zielbereich: 45–55 %       |       Haltezeit: 10 Sekunden",
-            self.info_font,
-            GREY,
-            self.width // 2,
-            485
+            "Zielbereich: 45–55 %  |  Haltezeit: 10 Sekunden",
+            self.info_font, GREY,
+            self.width // 2, 485
         )
 
         if state == "WAITING":
 
             self.draw_button(
-                self.start_button,
-                "STARTEN",
-                GREEN_DARK
+                self.start_button, "STARTEN", GREEN_DARK
             )
 
             self.draw_button(
-                self.menu_button,
-                "ZURÜCK ZUM MENÜ",
-                DARK_GREY
+                self.menu_button, "ZURÜCK ZUM MENÜ", DARK_GREY
             )
 
         elif state == "RUNNING":
 
             self.draw_button(
-                self.abort_button,
-                "ABBRECHEN",
-                RED
+                self.abort_button, "ABBRECHEN", RED
             )
-
-            # Zurück zum Menü während des Spiels nicht anzeigen
 
         elif state == "SUCCESS":
 
             self.draw_text(
                 "LEVEL GESCHAFFT!",
-                self.title_font,
-                GREEN,
-                self.width // 2,
-                185
+                self.title_font, GREEN,
+                self.width // 2, 185
             )
 
             self.draw_button(
-                self.restart_button,
-                "NEUSTART",
-                GREEN_DARK
+                self.restart_button, "NEUSTART", GREEN_DARK
             )
 
             self.draw_button(
-                self.menu_button,
-                "ZURÜCK ZUM MENÜ",
-                DARK_GREY
+                self.menu_button, "ZURÜCK ZUM MENÜ", DARK_GREY
+            )
+
+        pygame.display.flip()
+
+    # --------------------------------
+    # Hauptanzeige Level 2
+    # --------------------------------
+
+    def draw_level2(self, left, right, target,
+                    targets_caught, number_of_targets, state):
+
+        self.screen.fill(BACKGROUND)
+
+        pygame.draw.rect(
+            self.screen, CARD,
+            (15, 15, self.width - 30, self.height - 30),
+            border_radius=18
+        )
+
+        self.draw_text(
+            "LEVEL 2 - CATCH THE TARGET",
+            self.title_font, WHITE,
+            self.width // 2, 48
+        )
+
+        pygame.draw.rect(
+            self.screen, PANEL,
+            (30, 115, self.width - 60, 410),
+            border_radius=20
+        )
+
+        self.draw_text(
+            "TRIFF DEN ZIELWERT!",
+            self.title_font, WHITE,
+            self.width // 2, 150
+        )
+
+        self.draw_side(90, 220, 180, 145, left, "LINKS")
+        self.draw_side(630, 220, 180, 145, right, "RECHTS")
+
+        self.draw_text(
+            f"{target} %",
+            self.percent_font, GREEN,
+            self.width // 2, 265
+        )
+
+        self.draw_text(
+            "GESUCHTER ANTEIL LINKS",
+            self.info_font, GREY,
+            self.width // 2, 310
+        )
+
+        self.draw_text(
+            f"Ziele getroffen: {targets_caught} / {number_of_targets}",
+            self.normal_font, WHITE,
+            self.width // 2, 385
+        )
+
+        self.draw_text(
+            "Toleranz: +/- 5 %  |  Ziel kurz halten",
+            self.info_font, GREY,
+            self.width // 2, 445
+        )
+
+        if state == "WAITING":
+
+            self.draw_button(
+                self.start_button, "STARTEN", GREEN_DARK
+            )
+
+            self.draw_button(
+                self.menu_button, "ZURÜCK ZUM MENÜ", DARK_GREY
+            )
+
+        elif state == "RUNNING":
+
+            self.draw_button(
+                self.abort_button, "ABBRECHEN", RED
+            )
+
+        elif state == "SUCCESS":
+
+            self.draw_text(
+                "LEVEL GESCHAFFT!",
+                self.title_font, GREEN,
+                self.width // 2, 185
+            )
+
+            self.draw_button(
+                self.restart_button, "NEUSTART", GREEN_DARK
+            )
+
+            self.draw_button(
+                self.menu_button, "ZURÜCK ZUM MENÜ", DARK_GREY
             )
 
         pygame.display.flip()
@@ -291,26 +281,22 @@ class BalanceDisplay:
     def draw_side(self, x, y, width, height, value, label):
 
         pygame.draw.rect(
-            self.screen,
-            DARK_GREY,
+            self.screen, DARK_GREY,
             (x, y, width, height),
             border_radius=15
         )
 
         self.draw_text(
             f"{value:.0f} %",
-            self.percent_font,
-            WHITE,
-            x + width // 2,
-            y + 40
+            self.percent_font, WHITE,
+            x + width // 2, y + 40
         )
 
         bar_y = y + 75
         bar_height = 55
 
         pygame.draw.rect(
-            self.screen,
-            GREEN_DARK,
+            self.screen, GREEN_DARK,
             (x + 15, bar_y, width - 30, bar_height),
             border_radius=8
         )
@@ -322,18 +308,14 @@ class BalanceDisplay:
         if fill_width > 0:
 
             pygame.draw.rect(
-                self.screen,
-                GREEN,
+                self.screen, GREEN,
                 (x + 15, bar_y, fill_width, bar_height),
                 border_radius=8
             )
 
         self.draw_text(
-            label,
-            self.normal_font,
-            GREY,
-            x + width // 2,
-            y + height + 20
+            label, self.normal_font, GREY,
+            x + width // 2, y + height + 20
         )
 
     # --------------------------------
@@ -345,18 +327,11 @@ class BalanceDisplay:
         center = (center_x, center_y)
 
         pygame.draw.circle(
-            self.screen,
-            DARK_GREY,
-            center,
-            radius
+            self.screen, DARK_GREY, center, radius
         )
 
         pygame.draw.circle(
-            self.screen,
-            GREEN,
-            center,
-            radius,
-            4
+            self.screen, GREEN, center, radius, 4
         )
 
         for i in range(10):
@@ -370,11 +345,8 @@ class BalanceDisplay:
             y2 = center_y + math.sin(angle) * (radius - 19)
 
             pygame.draw.line(
-                self.screen,
-                WHITE,
-                (x1, y1),
-                (x2, y2),
-                3
+                self.screen, WHITE,
+                (x1, y1), (x2, y2), 3
             )
 
         angle = -math.pi / 2 + progress * 2 * math.pi
@@ -385,18 +357,12 @@ class BalanceDisplay:
         hand_y = center_y + math.sin(angle) * hand_length
 
         pygame.draw.line(
-            self.screen,
-            GREEN,
-            center,
-            (hand_x, hand_y),
-            5
+            self.screen, GREEN,
+            center, (hand_x, hand_y), 5
         )
 
         pygame.draw.circle(
-            self.screen,
-            WHITE,
-            center,
-            6
+            self.screen, WHITE, center, 6
         )
 
     # --------------------------------
@@ -406,16 +372,11 @@ class BalanceDisplay:
     def draw_button(self, rect, text, color):
 
         pygame.draw.rect(
-            self.screen,
-            color,
-            rect,
+            self.screen, color, rect,
             border_radius=10
         )
 
         self.draw_text(
-            text,
-            self.button_font,
-            WHITE,
-            rect.centerx,
-            rect.centery
+            text, self.button_font, WHITE,
+            rect.centerx, rect.centery
         )

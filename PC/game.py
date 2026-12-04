@@ -1,5 +1,7 @@
-
 import pygame
+
+from levels.level1 import Level1
+from levels.level2 import Level2
 from display import BalanceDisplay
 
 
@@ -9,97 +11,78 @@ class Game:
 
         pygame.init()
 
-        self.width = 900
-        self.height = 620
-
-        self.screen = pygame.display.set_mode(
-            (self.width, self.height)
-        )
-
+        self.screen = pygame.display.set_mode((900, 620))
         pygame.display.set_caption("SMOARD")
 
         self.clock = pygame.time.Clock()
+
+        # Anzeige
         self.display = BalanceDisplay(self.screen)
 
-        # Spielparameter
-        self.target_min = 45
-        self.target_max = 55
-        self.duration = 10
+        # Level erstellen
+        self.level1 = Level1()
+        self.level2 = Level2()
 
-        # Testwerte
-        self.left = 50
-        self.right = 50
+        self.current_level = None
 
         # Spielzustand
         self.state = "MENU"
-        self.elapsed = 0
-
         self.running = True
 
-    # --------------------------------
-    # Sensordaten
-    # --------------------------------
-
-    def update_sensors(self):
-
-        self.right = 100 - self.left
-
-        # Später kommen hier die FSR-Werte hinein.
+        # Sensorwerte (vorerst simuliert)
+        self.left = 50
+        self.right = 50
 
     # --------------------------------
-    # Balance überprüfen
+    # LEVEL AUSWÄHLEN
     # --------------------------------
 
-    def check_balance(self):
+    def select_level(self, level_number):
 
-        return (
-            self.target_min <= self.left <= self.target_max
-            and
-            self.target_min <= self.right <= self.target_max
-        )
+        if level_number == 1:
+            self.current_level = self.level1
+
+        elif level_number == 2:
+            self.current_level = self.level2
+
+        self.state = "WAITING"
 
     # --------------------------------
-    # Messung starten
+    # LEVEL STARTEN
     # --------------------------------
 
     def start_game(self):
 
-        self.elapsed = 0
+        self.current_level.start()
         self.state = "RUNNING"
 
     # --------------------------------
-    # Messung abbrechen
-    # --------------------------------
-
-    def abort_game(self):
-
-        self.elapsed = 0
-        self.state = "WAITING"
-
-    # --------------------------------
-    # Neustart
-    # --------------------------------
-
-    def restart_game(self):
-
-        self.elapsed = 0
-        self.left = 50
-        self.right = 50
-        self.state = "WAITING"
-
-    # --------------------------------
-    # Zurück zum Menü
+    # ZURÜCK ZUM MENÜ
     # --------------------------------
 
     def back_to_menu(self):
 
-        self.elapsed = 0
+        self.current_level = None
+
         self.left = 50
         self.right = 50
+
         self.state = "MENU"
 
     # --------------------------------
-    # Spiellogik
+    # SENSORWERTE
+    # --------------------------------
+
+    def update_sensors(self):
+
+        # Aktuell simulierte Werte
+        # Später werden hier die FSR-Werte eingelesen
+
+        self.left = 50
+        self.right = 50
+
+    # --------------------------------
+    # SPIELLOGIK
     # --------------------------------
 
     def update_game(self, dt):
@@ -107,21 +90,17 @@ class Game:
         if self.state != "RUNNING":
             return
 
-        if self.check_balance():
+        self.current_level.update(
+            self.left,
+            self.right,
+            dt
+        )
 
-            self.elapsed += dt
-
-        else:
-
-            self.elapsed = 0
-
-        if self.elapsed >= self.duration:
-
-            self.elapsed = self.duration
+        if self.current_level.completed:
             self.state = "SUCCESS"
 
     # --------------------------------
-    # Eingaben
+    # EINGABEN
     # --------------------------------
 
     def handle_events(self):
@@ -135,38 +114,26 @@ class Game:
 
                 if event.key == pygame.K_ESCAPE:
 
-                    if self.state in ("MENU", "LEVEL2"):
+                    if self.state == "MENU":
                         self.running = False
-
-                    elif self.state == "RUNNING":
-                        self.abort_game()
-
                     else:
                         self.back_to_menu()
 
-                if event.key == pygame.K_SPACE:
+            if event.type == pygame.MOUSEBUTTONDOWN:
 
-                    if self.state == "WAITING":
-                        self.start_game()
+                if event.button != 1:
+                    continue
 
-                    elif self.state == "RUNNING":
-                        self.abort_game()
-
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-
+                # MENÜ
                 if self.state == "MENU":
 
                     if self.display.level1_button.collidepoint(event.pos):
-                        self.state = "WAITING"
+                        self.select_level(1)
 
                     elif self.display.level2_button.collidepoint(event.pos):
-                        self.state = "LEVEL2"
+                        self.select_level(2)
 
-                elif self.state == "LEVEL2":
-
-                    if self.display.back_button.collidepoint(event.pos):
-                        self.back_to_menu()
-
+                # LEVEL AUSGEWÄHLT, ABER NOCH NICHT GESTARTET
                 elif self.state == "WAITING":
 
                     if self.display.start_button.collidepoint(event.pos):
@@ -175,21 +142,59 @@ class Game:
                     elif self.display.menu_button.collidepoint(event.pos):
                         self.back_to_menu()
 
+                # LEVEL LÄUFT
                 elif self.state == "RUNNING":
 
                     if self.display.abort_button.collidepoint(event.pos):
-                        self.abort_game()
+                        self.back_to_menu()
 
+                # LEVEL GESCHAFFT
                 elif self.state == "SUCCESS":
 
                     if self.display.restart_button.collidepoint(event.pos):
-                        self.restart_game()
+                        self.start_game()
 
                     elif self.display.menu_button.collidepoint(event.pos):
                         self.back_to_menu()
 
     # --------------------------------
-    # Hauptschleife
+    # ANZEIGE
+    # --------------------------------
+
+    def draw(self):
+
+        if self.state == "MENU":
+
+            self.display.draw_menu()
+
+        elif self.current_level == self.level1:
+
+            progress = (
+                self.level1.elapsed_time / self.level1.duration
+            )
+
+            self.display.draw_level1(
+                self.left,
+                self.right,
+                progress,
+                self.level1.elapsed_time,
+                self.level1.duration,
+                self.state
+            )
+
+        elif self.current_level == self.level2:
+
+            self.display.draw_level2(
+                self.left,
+                self.right,
+                self.level2.target,
+                self.level2.targets_caught,
+                self.level2.number_of_targets,
+                self.state
+            )
+
+    # --------------------------------
+    # HAUPTSCHLEIFE
     # --------------------------------
 
     def run(self):
@@ -204,25 +209,6 @@ class Game:
 
             self.update_game(dt)
 
-            if self.state == "MENU":
-
-                self.display.draw_menu()
-
-            elif self.state == "LEVEL2":
-
-                self.display.draw_level2()
-
-            else:
-
-                progress = self.elapsed / self.duration
-
-                self.display.draw(
-                    self.left,
-                    self.right,
-                    progress,
-                    self.elapsed,
-                    self.duration,
-                    self.state
-                )
+            self.draw()
 
         pygame.quit()
