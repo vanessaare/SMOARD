@@ -51,8 +51,8 @@ class BalanceDisplay:
 
         # Buttonpositionen Level 1
         self.abort_button = pygame.Rect(370, 550, 160, 42)
-        self.restart_button = pygame.Rect(350, 550, 200, 42)
-        self.start_button = pygame.Rect(350, 550, 200, 42)
+        self.restart_button = pygame.Rect(230, 550, 180, 42)
+        self.start_button = pygame.Rect(230, 550, 180, 42)
 
         # Menü-Buttons
         self.level1_button = pygame.Rect(250, 280, 400, 75)
@@ -60,7 +60,7 @@ class BalanceDisplay:
 
         # Zurück-Buttons
         self.back_button = pygame.Rect(350, 530, 200, 45)
-        self.menu_button = pygame.Rect(350, 550, 200, 42)
+        self.menu_button = pygame.Rect(450, 550, 220, 42)
 
     # --------------------------------
     # Text zeichnen
@@ -111,7 +111,7 @@ class BalanceDisplay:
 
         self.draw_button(
             self.level2_button,
-            "LEVEL 2",
+            "CATCH THE TARGET",
             DARK_GREY
         )
 
@@ -133,7 +133,7 @@ class BalanceDisplay:
         )
 
         self.draw_text(
-            "LEVEL 2",
+            "CATCH THE TARGET",
             self.title_font,
             WHITE,
             self.width // 2,
@@ -160,7 +160,7 @@ class BalanceDisplay:
     # Hauptanzeige Level 1
     # --------------------------------
 
-    def draw(self, left, right, progress, elapsed,
+    def draw_level1(self, left, right, progress, elapsed,
              duration, state):
 
         self.screen.fill(BACKGROUND)
