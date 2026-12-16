@@ -25,17 +25,17 @@ class IMU:
 
             # Paketanfang suchen
             if self.buffer[0] != 0x55:
-                del self.buffer[0]
+                self.buffer = self.buffer[1:]
                 continue
 
             packet = self.buffer[:11]
 
             # Prüfsumme kontrollieren
             if sum(packet[:10]) % 256 != packet[10]:
-                del self.buffer[0]
+                self.buffer = self.buffer[1:]
                 continue
 
-            del self.buffer[:11]
+            self.buffer = self.buffer[11:]
 
             # Winkelpaket auswerten
             if packet[1] == 0x53:
@@ -63,7 +63,9 @@ class IMU:
 
     def send(self, angles):
 
-        if self.ble.verbunden():
+        roll, pitch = angles
 
-            roll, pitch = angles
+        print("IMU:", roll, pitch)
+
+        if self.ble.verbunden():
             self.ble.senden(f"{roll:.2f},{pitch:.2f}\n")

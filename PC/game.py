@@ -1,5 +1,4 @@
 import pygame
-import asyncio
 from sensor_data import SensorData
 
 from levels.level1 import Level1
@@ -202,11 +201,11 @@ class Game:
     # HAUPTSCHLEIFE
     # --------------------------------
 
-    async def run(self):
+    def run(self):
+
+        self.sensor.start()
 
         try:
-
-            await self.sensor.connect()
 
             while self.running:
 
@@ -217,9 +216,7 @@ class Game:
                 self.update_game(dt)
                 self.draw()
 
-                await asyncio.sleep(0)
-
         finally:
 
-            await self.sensor.close()
+            self.sensor.close()
             pygame.quit()
