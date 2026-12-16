@@ -1,4 +1,6 @@
 import pygame
+import asyncio
+from sensor_data import SensorData
 
 from levels.level1 import Level1
 from levels.level2 import Level2
@@ -29,9 +31,12 @@ class Game:
         self.state = "MENU"
         self.running = True
 
-        # Sensorwerte (vorerst simuliert)
+        # Sensorwerte
+        self.sensor = SensorData()
+
         self.roll = 0.0
         self.pitch = 0.0
+        self.valid = False
 
     # --------------------------------
     # LEVEL AUSWÄHLEN
@@ -52,6 +57,8 @@ class Game:
     # --------------------------------
 
     def start_game(self):
+        if not self.valid:
+            return
 
         self.current_level.start()
         self.state = "RUNNING"
@@ -75,12 +82,7 @@ class Game:
     # --------------------------------
 
     def update_sensors(self, dt):
-
-        # Aktuell simulierte Werte
-        # Später werden hier die FSR-Werte eingelesen
-
-        self.roll = 0.0
-        self.pitch = 0.0
+        self.roll, self.pitch, self.valid = self.sensor.read()
 
     # --------------------------------
     # SPIELLOGIK
@@ -89,6 +91,11 @@ class Game:
     def update_game(self, dt):
 
         if self.state != "RUNNING":
+            return
+
+        if not self.valid:
+            self.current_level.reset()
+            self.state = "WAITING"
             return
 
         self.current_level.update(
@@ -195,18 +202,24 @@ class Game:
     # HAUPTSCHLEIFE
     # --------------------------------
 
-    def run(self):
+    async def run(self):
 
-        while self.running:
+        try:
 
-            dt = self.clock.tick(60) / 1000
+            await self.sensor.connect()
 
-            self.handle_events()
+            while self.running:
 
-            self.update_sensors(dt)
+                dt = self.clock.tick(60) / 1000
 
-            self.update_game(dt)
+                self.handle_events()
+                self.update_sensors(dt)
+                self.update_game(dt)
+                self.draw()
 
-            self.draw()
+                await asyncio.sleep(0)
 
-        pygame.quit()
+        finally:
+
+            await self.sensor.close()
+            pygame.quit()

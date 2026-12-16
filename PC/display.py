@@ -121,8 +121,8 @@ class BalanceDisplay:
             self.width // 2, 150
         )
 
-        self.draw_side(90, 220, 180, 145, left, "LINKS")
-        self.draw_side(630, 220, 180, 145, right, "RECHTS")
+        self.draw_side(90, 220, 180, 145, left, "ROLL")
+        self.draw_side(630, 220, 180, 145, right, "PITCH")
 
         self.draw_clock(
             self.width // 2, 290, 50, progress
@@ -141,7 +141,7 @@ class BalanceDisplay:
         )
 
         self.draw_text(
-            "Zielbereich: 45–55 %  |  Haltezeit: 10 Sekunden",
+            "Zielbereich: ±5° | Haltezeit: 10 Sekunden",
             self.info_font, GREY,
             self.width // 2, 485
         )
@@ -378,7 +378,7 @@ class BalanceDisplay:
         )
 
         self.draw_text(
-            f"{value:.0f} %",
+            f"{value:.1f}°",
             self.percent_font, WHITE,
             x + width // 2, y + 40
         )
@@ -393,7 +393,7 @@ class BalanceDisplay:
         )
 
         fill_width = int(
-            (width - 30) * max(0, min(value / 100, 1))
+            (width - 30) * min(abs(value) / 10, 1)
         )
 
         if fill_width > 0:

@@ -5,15 +5,17 @@ from time import ticks_ms, ticks_diff
 
 class IMU:
 
-    def __init__(self):
-        self.uart = UART(2, baudrate=9600, tx=17, rx=16)
+    def __init__(self, ble):
+        self.ble = ble
+        self.uart = UART(2, baudrate=9600,
+                         tx=17, rx=16, timeout=0)
+
         self.buffer = bytearray()
         self.last_time = ticks_ms()
         self.interval = 10
 
     def read(self):
 
-        # Empfangene Bytes zwischenspeichern
         if self.uart.any():
             self.buffer.extend(self.uart.read() or b"")
 
@@ -35,7 +37,7 @@ class IMU:
 
             del self.buffer[:11]
 
-            # Nur Winkelpakete auswerten
+            # Winkelpaket auswerten
             if packet[1] == 0x53:
 
                 x, y = struct.unpack("<hh", packet[2:6])
@@ -61,5 +63,7 @@ class IMU:
 
     def send(self, angles):
 
-        roll, pitch = angles
-        print(f"{roll:.2f},{pitch:.2f}")
+        if self.ble.verbunden():
+
+            roll, pitch = angles
+            self.ble.senden(f"{roll:.2f},{pitch:.2f}\n")

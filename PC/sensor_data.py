@@ -1,131 +1,99 @@
-# sensor_data.py - Klasse SensorData zum Einlesen von Roll- und Pitch-Werten
-
 import time
-
-import serial
-import serial.tools.list_ports
+from bleak import BleakClient, BleakScanner
 
 
-def find_port():
-    """Sucht den COM-Port des ESP32 (USB-Seriell-Chip CP210x oder CH340)."""
-    ports = list(serial.tools.list_ports.comports())
-    for p in ports:
-        text = (p.description + " " + str(p.manufacturer)).upper()
-        if "CP210" in text or "CH340" in text or "CH910" in text or "UART" in text:
-            return p.device
-    if len(ports) == 1:
-        return ports[0].device
-    raise RuntimeError("Kein ESP32 gefunden - Port angeben, z. B. SensorData('COM3')")
+TX_UUID = "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
 
 
 class SensorData:
 
-    def __init__(self, port=None, calib_samples=20, timeout=0.5):
+    def __init__(self):
 
-        self.ser = serial.Serial(port or find_port(), 115200, timeout=0)
+        self.client = None
         self.buffer = bytearray()
 
-        self.roll = 0.0          # kalibrierter Winkel links/rechts in Grad
-        self.pitch = 0.0         # kalibrierter Winkel vor/zurueck in Grad
-        self.raw_roll = 0.0      # Rohwerte vom Sensor
-        self.raw_pitch = 0.0
+        self.roll = 0.0
+        self.pitch = 0.0
 
         self.roll_offset = 0.0
         self.pitch_offset = 0.0
 
-        self.calib_samples = calib_samples   # Anzahl Messungen fuer den Nullpunkt
-        self._calib_values = []
+        self.calib_samples = 20
+        self.calib_values = []
         self.calibrated = False
 
-        self.timeout = timeout   # Sekunden ohne Daten -> Verbindung ungueltig
         self.last_data = 0.0
+        self.timeout = 0.5
 
-        self.calibrate()
+    async def connect(self):
 
-    # ------------------------------------------------------------------
-    def calibrate(self):
-        """Nullpunkt neu bestimmen. Board ruhig und waagerecht halten!
-        Die naechsten calib_samples Messungen werden gemittelt."""
-        self._calib_values = []
-        self.calibrated = False
+        device = await BleakScanner.find_device_by_name("SMOARD")
 
-    def _parse_line(self, line):
-        """Eine Zeile "roll,pitch" in zwei Zahlen umwandeln, sonst None."""
-        parts = line.strip().split(b",")
-        if len(parts) != 2:
-            return None              # z. B. Boot-Meldungen des ESP32
-        try:
-            roll, pitch = float(parts[0]), float(parts[1])
-        except ValueError:
-            return None              # kaputte Zeile
-        if abs(roll) > 180 or abs(pitch) > 180:
-            return None              # unmoeglicher Wert
-        return roll, pitch
+        if device is None:
+            raise RuntimeError("SMOARD nicht gefunden")
 
-    def read(self):
-        """Alle neuen Zeilen einlesen. Nicht blockierend - in jedem
-        Schleifendurchlauf aufrufen. Gibt (roll, pitch, valid) zurueck."""
+        self.client = BleakClient(device)
 
-        try:
-            self.buffer.extend(self.ser.read(self.ser.in_waiting))
-        except serial.SerialException:
-            return self.roll, self.pitch, False      # Kabel abgezogen
+        await self.client.connect()
+        await self.client.start_notify(TX_UUID, self.receive)
+
+        print("SMOARD verbunden")
+
+    def receive(self, sender, data):
+
+        self.buffer.extend(data)
 
         while b"\n" in self.buffer:
 
-            line, _, rest = self.buffer.partition(b"\n")
-            self.buffer = bytearray(rest)
+            line, _, self.buffer = self.buffer.partition(b"\n")
 
-            values = self._parse_line(line)
-            if values is None:
+            try:
+                roll, pitch = map(float, line.split(b","))
+            except ValueError:
                 continue
 
-            self.raw_roll, self.raw_pitch = values
-            self.last_data = time.monotonic()
+            if not (-180 <= roll <= 180 and -180 <= pitch <= 180):
+                continue
 
-            # Kalibrierung: mehrere Messungen mitteln statt nur der ersten
-            if not self.calibrated:
-                self._calib_values.append(values)
-                if len(self._calib_values) >= self.calib_samples:
-                    n = len(self._calib_values)
-                    self.roll_offset = sum(v[0] for v in self._calib_values) / n
-                    self.pitch_offset = sum(v[1] for v in self._calib_values) / n
-                    self.calibrated = True
+            self.process(roll, pitch)
 
-            self.roll = self.raw_roll - self.roll_offset
-            self.pitch = self.raw_pitch - self.pitch_offset
+    def process(self, roll, pitch):
 
-        # Schutz, falls nie ein Zeilenende kommt
-        if len(self.buffer) > 1000:
-            self.buffer.clear()
+        self.last_data = time.monotonic()
 
-        return self.roll, self.pitch, self.is_valid()
+        if not self.calibrated:
 
-    def is_valid(self):
-        """True, wenn kalibriert und in den letzten timeout Sekunden Daten kamen."""
-        return self.calibrated and time.monotonic() - self.last_data < self.timeout
+            self.calib_values.append((roll, pitch))
 
-    def close(self):
-        self.ser.close()
+            if len(self.calib_values) >= self.calib_samples:
 
+                n = len(self.calib_values)
 
-# ----------------------------------------------------------------------
-# Test: Werte im Terminal anzeigen. Strg+C beendet.
-# ----------------------------------------------------------------------
-if __name__ == "__main__":
-    sensor = SensorData()
-    print("Verbunden mit", sensor.ser.port, "- Board ruhig halten, kalibriere ...")
-    try:
-        while True:
-            roll, pitch, valid = sensor.read()
-            if valid:
-                print(f"Roll: {roll:7.2f}   Pitch: {pitch:7.2f}")
-            elif not sensor.calibrated:
-                print("... kalibriere")
-            else:
-                print("... keine Daten")
-            time.sleep(0.05)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        sensor.close()
+                self.roll_offset = sum(
+                    v[0] for v in self.calib_values
+                ) / n
+
+                self.pitch_offset = sum(
+                    v[1] for v in self.calib_values
+                ) / n
+
+                self.calibrated = True
+
+        self.roll = roll - self.roll_offset
+        self.pitch = pitch - self.pitch_offset
+
+    def read(self):
+
+        valid = (
+            self.client is not None
+            and self.client.is_connected
+            and self.calibrated
+            and time.monotonic() - self.last_data < self.timeout
+        )
+
+        return self.roll, self.pitch, valid
+
+    async def close(self):
+
+        if self.client is not None:
+            await self.client.disconnect()
