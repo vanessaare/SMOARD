@@ -1,4 +1,6 @@
 import time
+import asyncio
+import threading
 from bleak import BleakClient, BleakScanner
 
 
@@ -9,38 +11,77 @@ class SensorData:
 
     def __init__(self):
 
-        self.client = None
-        self.buffer = bytearray()
-
         self.roll = 0.0
         self.pitch = 0.0
 
         self.roll_offset = 0.0
         self.pitch_offset = 0.0
 
-        self.calib_samples = 20
         self.calib_values = []
+        self.calib_samples = 20
         self.calibrated = False
 
         self.last_data = 0.0
         self.timeout = 0.5
 
+        self.connected = False
+        self.running = False
+        self.buffer = bytearray()
+
+        self.lock = threading.Lock()
+
+    def start(self):
+
+        self.running = True
+
+        self.thread = threading.Thread(
+            target=self.ble_thread,
+            daemon=True
+        )
+
+        self.thread.start()
+
+    def ble_thread(self):
+
+        asyncio.run(self.connect())
+
     async def connect(self):
 
-        device = await BleakScanner.find_device_by_name("SMOARD")
+        try:
 
-        if device is None:
-            raise RuntimeError("SMOARD nicht gefunden")
+            print("Suche SMOARD ...")
 
-        self.client = BleakClient(device)
+            device = await BleakScanner.find_device_by_name(
+                "SMOARD", timeout=10.0
+            )
 
-        await self.client.connect()
-        await self.client.start_notify(TX_UUID, self.receive)
+            if device is None:
+                print("SMOARD nicht gefunden")
+                return
 
-        print("SMOARD verbunden")
+            async with BleakClient(device) as client:
+
+                await client.start_notify(TX_UUID, self.receive)
+
+                self.connected = True
+
+                print("SMOARD verbunden!")
+                print("Board waagerecht halten – Kalibrierung")
+
+                while self.running and client.is_connected:
+
+                    await asyncio.sleep(0.05)
+
+        except Exception as error:
+
+            print("Bluetooth-Fehler:", error)
+
+        finally:
+
+            self.connected = False
 
     def receive(self, sender, data):
-
+        print("BLE empfangen:", data)
         self.buffer.extend(data)
 
         while b"\n" in self.buffer:
@@ -52,48 +93,51 @@ class SensorData:
             except ValueError:
                 continue
 
-            if not (-180 <= roll <= 180 and -180 <= pitch <= 180):
-                continue
+            if -180 <= roll <= 180 and -180 <= pitch <= 180:
 
-            self.process(roll, pitch)
+                self.process(roll, pitch)
 
     def process(self, roll, pitch):
 
-        self.last_data = time.monotonic()
+        with self.lock:
 
-        if not self.calibrated:
+            self.last_data = time.monotonic()
 
-            self.calib_values.append((roll, pitch))
+            if not self.calibrated:
 
-            if len(self.calib_values) >= self.calib_samples:
+                self.calib_values.append((roll, pitch))
 
-                n = len(self.calib_values)
+                if len(self.calib_values) >= self.calib_samples:
 
-                self.roll_offset = sum(
-                    v[0] for v in self.calib_values
-                ) / n
+                    n = len(self.calib_values)
 
-                self.pitch_offset = sum(
-                    v[1] for v in self.calib_values
-                ) / n
+                    self.roll_offset = sum(
+                        v[0] for v in self.calib_values
+                    ) / n
 
-                self.calibrated = True
+                    self.pitch_offset = sum(
+                        v[1] for v in self.calib_values
+                    ) / n
 
-        self.roll = roll - self.roll_offset
-        self.pitch = pitch - self.pitch_offset
+                    self.calibrated = True
+
+                    print("Kalibrierung abgeschlossen")
+
+            self.roll = roll - self.roll_offset
+            self.pitch = pitch - self.pitch_offset
 
     def read(self):
 
-        valid = (
-            self.client is not None
-            and self.client.is_connected
-            and self.calibrated
-            and time.monotonic() - self.last_data < self.timeout
-        )
+        with self.lock:
 
-        return self.roll, self.pitch, valid
+            valid = (
+                self.connected
+                and self.calibrated
+                and time.monotonic() - self.last_data < self.timeout
+            )
 
-    async def close(self):
+            return self.roll, self.pitch, valid
 
-        if self.client is not None:
-            await self.client.disconnect()
+    def close(self):
+
+        self.running = False
