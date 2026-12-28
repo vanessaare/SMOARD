@@ -107,6 +107,30 @@ class Game:
             self.state = "SUCCESS"
 
     # --------------------------------
+    # LED-BAND
+    # --------------------------------
+
+    def update_led(self):
+
+        if self.state == "SUCCESS":
+            command = "F"
+
+        elif self.state != "RUNNING":
+            command = "B"
+
+        elif self.current_level == self.level1:
+
+            # Zeit läuft nur, solange das Board gerade ist
+            command = "G" if self.level1.elapsed_time > 0 else "R"
+
+        else:
+
+            # Haltezeit läuft nur, solange das Ziel getroffen ist
+            command = "G" if self.level2.hold_time > 0 else "B"
+
+        self.sensor.set_led(command)
+
+    # --------------------------------
     # EINGABEN
     # --------------------------------
 
@@ -214,6 +238,7 @@ class Game:
                 self.handle_events()
                 self.update_sensors(dt)
                 self.update_game(dt)
+                self.update_led()
                 self.draw()
 
         finally:
