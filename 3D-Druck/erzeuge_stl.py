@@ -38,6 +38,18 @@ TUNNEL_X = ((-33.0, -28.0), (0.0, 5.0), (28.5, 33.5))
 T_LOECHER = ((-34.0, -15.5), (-34.0, 15.5), (36.0, -15.5), (36.0, 15.5))
 T_LOCH_R = 1.75
 
+# ---------------------------------------------------------------- IMU-Halterung
+# Buegel fuer die zweite Kammer; Druck mit geschlossener Seite aufs Bett,
+# eingebaut wird sie umgedreht (offene Seite ans Holz).
+IMU_L, IMU_B, IMU_H = 51.3, 36.0, 10.0   # DFRobot SEN0386 laut Datenblatt
+H_SPIEL_L, H_SPIEL_B = 0.7, 0.6          # Gesamtspiel in Laenge / Breite
+H_KLEMM = 0.3                            # Tasche flacher als IMU -> wird geklemmt
+H_BODEN = 2.4
+H_WAND = 1.2
+H_BLOCK = 7.5                            # Schraubbloecke an den Enden
+H_FENSTER = 20.0                         # Kabeloeffnung an einem Ende
+H_SICHT = (24.0, 16.0)                   # Fenster im Boden
+
 
 # ================================================================ Geometrie
 def kreis(cx, cy, r, n=32):
@@ -248,17 +260,16 @@ def kippwinkel(platten_radius):
 
 
 # ================================================================ Traeger
-def traeger():
-    """Quader auf ungleichmaessigem Raster; Schraubloecher rund eingesetzt."""
+def quadernetz(quader, leer, loecher, loch_r, dicke):
+    """Quader minus leer auf ungleichmaessigem Raster; runde Loecher von z = 0 bis dicke."""
     n = Netz()
     q = 2.6   # halbe Kantenlaenge des Feldes um ein Schraubloch
-    felder = [(x - q, x + q, y - q, y + q) for x, y in T_LOECHER]
-    quader = [(*TRAEGER, 0, T_DICKE)] + [(*s[:4], T_DICKE, s[4]) for s in (ESP_SOCKEL, IMU_SOCKEL)]
-    tunnel = [(x0, x1, -99, 99, *TUNNEL_Z) for x0, x1 in TUNNEL_X]
-    xs = sorted({v for k in quader for v in k[:2]} | {v for t in TUNNEL_X for v in t}
+    felder = [(x - q, x + q, y - q, y + q) for x, y in loecher]
+    alle = quader + leer
+    xs = sorted({v for k in alle for v in k[:2]}
                 | {v for f in felder for v in f[:2]})
-    ys = sorted({v for k in quader for v in k[2:4]} | {v for f in felder for v in f[2:]})
-    zs = sorted({v for k in quader for v in k[4:]} | set(TUNNEL_Z))
+    ys = sorted({v for k in alle for v in k[2:4] if abs(v) < 99} | {v for f in felder for v in f[2:]})
+    zs = sorted({v for k in alle for v in k[4:]})
 
     def drin(k, p):
         return all(k[2 * i] < p[i] < k[2 * i + 1] for i in range(3))
@@ -267,7 +278,7 @@ def traeger():
         if not (0 <= i < len(xs) - 1 and 0 <= j < len(ys) - 1 and 0 <= k < len(zs) - 1):
             return False
         p = [(s[m] + s[m + 1]) / 2 for s, m in ((xs, i), (ys, j), (zs, k))]
-        return any(drin(w, p) for w in quader) and not any(drin(t, p) for t in tunnel)
+        return any(drin(w, p) for w in quader) and not any(drin(t, p) for t in leer)
 
     def im_feld(x, y):
         return any(f[0] < x < f[1] and f[2] < y < f[3] for f in felder)
@@ -286,21 +297,41 @@ def traeger():
                                         (0, 0, 1): (1, 5, 7, 3), (0, 0, -1): (0, 2, 6, 4)}.items():
                     if not voll(i + di, j + dj, k + dk) and not (feld and dk):
                         n.viereck(*(e[s] for s in v))
-    for (cx, cy), (x0, x1, y0, y1) in zip(T_LOECHER, felder):
+    for (cx, cy), (x0, x1, y0, y1) in zip(loecher, felder):
         gx = [x for x in xs if x0 <= x <= x1]
         gy = [y for y in ys if y0 <= y <= y1]
         umriss = ([(x, y0) for x in gx[:-1]] + [(x1, y) for y in gy[:-1]]
                   + [(x, y1) for x in gx[:0:-1]] + [(x0, y) for y in gy[:0:-1]])
-        l = kreis(cx, cy, T_LOCH_R, 24)
+        l = kreis(cx, cy, loch_r, 24)
         n.ebene(umriss, 0, False, [l])
-        n.ebene(umriss, T_DICKE, True, [l])
-        n.wand(l, 0, T_DICKE, True)
+        n.ebene(umriss, dicke, True, [l])
+        n.wand(l, 0, dicke, True)
     return n
+
+
+def traeger():
+    quader = [(*TRAEGER, 0, T_DICKE)] + [(*s[:4], T_DICKE, s[4]) for s in (ESP_SOCKEL, IMU_SOCKEL)]
+    tunnel = [(x0, x1, -99, 99, *TUNNEL_Z) for x0, x1 in TUNNEL_X]
+    return quadernetz(quader, tunnel, T_LOECHER, T_LOCH_R, T_DICKE)
+
+
+def imu_halter():
+    lx, ly = (IMU_L + H_SPIEL_L) / 2, (IMU_B + H_SPIEL_B) / 2
+    ax, ay = lx + H_BLOCK, ly + H_WAND
+    h = H_BODEN + IMU_H - H_KLEMM
+    fx, fy = H_SICHT[0] / 2, H_SICHT[1] / 2
+    leer = [(-lx, lx, -ly, ly, H_BODEN, h),
+            (lx, ax, -H_FENSTER / 2, H_FENSTER / 2, 0, h),
+            (-fx, fx, -fy, fy, 0, H_BODEN)]
+    sx, sy = lx + H_BLOCK / 2, (ay + H_FENSTER / 2) / 2
+    return quadernetz([(-ax, ax, -ay, ay, 0, h)], leer,
+                      [(x, y) for x in (-sx, sx) for y in (-sy, sy)], T_LOCH_R, h)
 
 
 if __name__ == "__main__":
     ziel = Path(__file__).resolve().parent
-    for name, netz in (("smoard_halbkugel", kuppel()), ("smoard_elektronik_traeger", traeger())):
+    for name, netz in (("smoard_halbkugel", kuppel()), ("smoard_elektronik_traeger", traeger()),
+                       ("smoard_imu_halter", imu_halter())):
         netz.pruefe(name)
         netz.speichere(ziel / f"{name}.stl")
     for d in (350, 400, 450):

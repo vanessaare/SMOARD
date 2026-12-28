@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1560" width="1600" height="1560" font-family="Arial, sans-serif" font-size="19" fill="#111">
+<defs><pattern id="h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#dcebf8"/><path d="M0 0V12" stroke="#5b8db8" stroke-width="1.6"/></pattern>
+<marker id="p" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z"/></marker></defs>
+<rect width="1600" height="1560" fill="#fff"/><rect x="12" y="12" width="1576" height="1536" fill="none" stroke="#111" stroke-width="2"/>
+<text x="40.0" y="52.0" text-anchor="start" font-size="28" font-weight="bold">SMOARD – Einbau der Elektronik in die Kuppel</text>
+<text x="40.0" y="80.0" text-anchor="start" font-size="18">Alle Maße in mm. ESP32 und IMU nach Datenblatt; Batteriefach, Wandler und Holzdicke sind angenommen.</text>
+<text x="40.0" y="125.0" text-anchor="start" font-size="21" font-weight="bold">A  Schnitt längs durch die ESP-Kammer (Board steht auf dem Boden)</text>
+<rect x="51.0" y="138.4" width="1178.0" height="111.6" fill="#e8c48c" stroke="#111" stroke-width="1.8" />
+<path d="M51 132l-7 40l14 16l-7 68" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M1229 132l-7 40l14 16l-7 68" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="138.3,250.0 138.3,336.8 150.8,357.3 163.3,376.1 175.9,393.4 188.4,409.4 201.0,424.4 213.5,438.4 226.1,451.6 238.6,463.9 251.2,475.5 263.7,486.5 276.2,496.9 288.8,506.7 301.3,515.9 313.9,524.7 326.4,533.0 339.0,540.8 351.5,548.2 364.0,555.1 376.6,561.7 389.1,567.9 401.7,573.7 414.2,579.2 426.8,584.3 439.3,589.1 451.8,593.5 464.4,597.7 476.9,601.5 489.5,605.0 502.0,608.2 514.6,611.2 527.1,613.8 539.7,616.1 552.2,618.2 564.7,620.0 577.3,621.5 589.8,622.7 602.4,623.6 614.9,624.3 627.5,624.7 640.0,624.9 652.5,624.7 665.1,624.3 677.6,623.6 690.2,622.7 702.7,621.5 715.3,620.0 727.8,618.2 740.3,616.1 752.9,613.8 765.4,611.2 778.0,608.2 790.5,605.0 803.1,601.5 815.6,597.7 828.2,593.5 840.7,589.1 853.2,584.3 865.8,579.2 878.3,573.7 890.9,567.9 903.4,561.7 916.0,555.1 928.5,548.2 941.0,540.8 953.6,533.0 966.1,524.7 978.7,515.9 991.2,506.7 1003.8,496.9 1016.3,486.5 1028.8,475.5 1041.4,463.9 1053.9,451.6 1066.5,438.4 1079.0,424.4 1091.6,409.4 1104.1,393.4 1116.7,376.1 1129.2,357.3 1141.7,336.8 1141.7,250.0" fill="url(#h)" stroke="#111" stroke-width="2.2"/>
+<rect x="292.8" y="250.0" width="607.6" height="198.4" fill="#fff" stroke="#111" stroke-width="1.8" />
+<rect x="138.3" y="250.0" width="154.5" height="55.8" fill="#fff" stroke="#111" stroke-width="1.8" />
+<line x1="292.8" y1="251.9" x2="292.8" y2="304.6" stroke="#fff" stroke-width="4" />
+<rect x="382.7" y="250.0" width="514.6" height="18.6" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="404.4" y="268.6" width="297.6" height="130.2" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="788.8" y="268.6" width="86.8" height="86.8" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="435.4" y="281.0" width="31.0" height="18.6" fill="#fff" stroke="#111" stroke-width="1.2" />
+<rect x="640.0" y="281.0" width="31.0" height="18.6" fill="#fff" stroke="#111" stroke-width="1.2" />
+<rect x="816.7" y="281.0" width="31.0" height="18.6" fill="#fff" stroke="#111" stroke-width="1.2" />
+<rect x="410.6" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="426.3" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="442.1" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="457.8" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="473.6" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="489.3" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="505.1" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="520.8" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="536.6" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="552.3" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="568.1" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="583.8" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="599.6" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="615.3" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="631.1" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="646.8" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="662.6" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="678.3" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="694.1" y="343.0" width="3.7" height="55.8" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="404.4" y="398.8" width="299.5" height="9.9" fill="#2f7d4f" stroke="#111" stroke-width="1.8" />
+<rect x="583.0" y="408.7" width="158.1" height="19.8" fill="#9aa3ad" stroke="#111" stroke-width="1.8" />
+<rect x="398.2" y="408.7" width="37.2" height="17.4" fill="#9aa3ad" stroke="#111" stroke-width="1.8" />
+<rect x="773.3" y="355.4" width="114.7" height="24.8" fill="#c9a0dc" stroke="#111" stroke-width="1.8" />
+<line x1="450.9" y1="290.3" x2="450.9" y2="433.5" stroke="#111" stroke-width="4" stroke-dasharray="7 4"/>
+<line x1="655.5" y1="290.3" x2="655.5" y2="433.5" stroke="#111" stroke-width="4" stroke-dasharray="7 4"/>
+<line x1="832.2" y1="290.3" x2="832.2" y2="386.4" stroke="#111" stroke-width="4" stroke-dasharray="7 4"/>
+<line x1="1074.0" y1="188.0" x2="1330.0" y2="185.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1330.0" cy="185.0" r="15" fill="#b00020"/>
+<circle cx="1074.0" cy="188.0" r="3.5" fill="#b00020"/><text x="1330.0" y="191.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">1</text>
+<line x1="1012.0" y1="386.4" x2="1330.0" y2="475.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1330.0" cy="475.0" r="15" fill="#b00020"/>
+<circle cx="1012.0" cy="386.4" r="3.5" fill="#b00020"/><text x="1330.0" y="481.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">2</text>
+<line x1="745.4" y1="259.3" x2="1330.0" y2="270.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1330.0" cy="270.0" r="15" fill="#b00020"/>
+<circle cx="745.4" cy="259.3" r="3.5" fill="#b00020"/><text x="1330.0" y="276.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">3</text>
+<line x1="516.0" y1="403.8" x2="430.0" y2="595.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="430.0" cy="595.0" r="15" fill="#b00020"/>
+<circle cx="516.0" cy="403.8" r="3.5" fill="#b00020"/><text x="430.0" y="601.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">4</text>
+<line x1="866.3" y1="369.0" x2="1330.0" y2="375.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1330.0" cy="375.0" r="15" fill="#b00020"/>
+<circle cx="866.3" cy="369.0" r="3.5" fill="#b00020"/><text x="1330.0" y="381.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">12</text>
+<line x1="450.9" y1="420.5" x2="300.0" y2="575.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="300.0" cy="575.0" r="15" fill="#b00020"/>
+<circle cx="450.9" cy="420.5" r="3.5" fill="#b00020"/><text x="300.0" y="581.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">6</text>
+<line x1="416.8" y1="419.9" x2="200.0" y2="520.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="200.0" cy="520.0" r="15" fill="#b00020"/>
+<circle cx="416.8" cy="419.9" r="3.5" fill="#b00020"/><text x="200.0" y="526.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">7</text>
+<line x1="206.0" y1="281.0" x2="70.0" y2="365.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="70.0" cy="365.0" r="15" fill="#b00020"/>
+<circle cx="206.0" cy="281.0" r="3.5" fill="#b00020"/><text x="70.0" y="371.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">8</text>
+<line x1="63.4" y1="624.9" x2="1216.6" y2="624.9" stroke="#555" stroke-width="3" />
+<text x="63.4" y="648.9" text-anchor="start" font-size="18">Boden</text>
+<line x1="928.3" y1="250.0" x2="928.3" y2="448.4" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="944.3" y="355.2" text-anchor="middle" font-size="18">32</text>
+<text x="40.0" y="745.0" text-anchor="start" font-size="21" font-weight="bold">B  Schnitt quer durch die Mitte</text>
+<rect x="62.0" y="803.4" width="666.0" height="66.6" fill="#e8c48c" stroke="#111" stroke-width="1.8" />
+<polygon points="80.5,870.0 80.5,921.8 88.4,935.2 96.2,947.5 104.1,958.7 111.9,969.1 119.8,978.8 127.7,987.8 135.5,996.3 143.4,1004.2 151.3,1011.7 159.1,1018.7 167.0,1025.3 174.8,1031.6 182.7,1037.5 190.6,1043.1 198.4,1048.4 206.3,1053.4 214.2,1058.1 222.0,1062.5 229.9,1066.7 237.8,1070.6 245.6,1074.3 253.5,1077.8 261.3,1081.1 269.2,1084.1 277.1,1086.9 284.9,1089.5 292.8,1092.0 300.6,1094.2 308.5,1096.3 316.4,1098.1 324.2,1099.8 332.1,1101.3 340.0,1102.6 347.8,1103.7 355.7,1104.6 363.6,1105.4 371.4,1106.0 379.3,1106.5 387.1,1106.7 395.0,1106.8 402.9,1106.7 410.7,1106.5 418.6,1106.0 426.4,1105.4 434.3,1104.6 442.2,1103.7 450.0,1102.6 457.9,1101.3 465.8,1099.8 473.6,1098.1 481.5,1096.3 489.4,1094.2 497.2,1092.0 505.1,1089.5 512.9,1086.9 520.8,1084.1 528.7,1081.1 536.5,1077.8 544.4,1074.3 552.2,1070.6 560.1,1066.7 568.0,1062.5 575.8,1058.1 583.7,1053.4 591.6,1048.4 599.4,1043.1 607.3,1037.5 615.1,1031.6 623.0,1025.3 630.9,1018.7 638.7,1011.7 646.6,1004.2 654.5,996.3 662.3,987.8 670.2,978.8 678.0,969.1 685.9,958.7 693.8,947.5 701.6,935.2 709.5,921.8 709.5,870.0" fill="url(#h)" stroke="#111" stroke-width="2.2"/>
+<rect x="417.2" y="870.0" width="148.0" height="118.4" fill="#fff" stroke="#111" stroke-width="1.8" />
+<rect x="224.8" y="870.0" width="148.0" height="118.4" fill="#fff" stroke="#111" stroke-width="1.8" />
+<rect x="419.1" y="870.0" width="144.3" height="11.1" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="457.9" y="881.1" width="66.6" height="77.7" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="439.4" y="958.8" width="103.6" height="5.9" fill="#2f7d4f" stroke="#111" stroke-width="1.8" />
+<rect x="457.9" y="964.7" width="66.6" height="11.8" fill="#9aa3ad" stroke="#111" stroke-width="1.8" />
+<rect x="443.5" y="925.5" width="3.0" height="33.3" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="536.0" y="925.5" width="3.0" height="33.3" fill="#d9b300" stroke="#8a7200" stroke-width="0.6" />
+<rect x="232.2" y="870.0" width="133.2" height="35.9" fill="#6b4fa0" stroke="#111" stroke-width="1.8" />
+<rect x="226.7" y="870.0" width="4.4" height="44.8" fill="#f5c242" stroke="#111" stroke-width="1.1" />
+<rect x="366.5" y="870.0" width="4.4" height="44.8" fill="#f5c242" stroke="#111" stroke-width="1.1" />
+<rect x="226.7" y="905.9" width="42.5" height="8.9" fill="#f5c242" stroke="#111" stroke-width="1.1" />
+<rect x="328.4" y="905.9" width="42.6" height="8.9" fill="#f5c242" stroke="#111" stroke-width="1.1" />
+<rect x="230.3" y="929.2" width="136.9" height="55.5" fill="#c9ced6" stroke="#111" stroke-width="1.8" />
+<g fill="#fff">
+<text x="298.8" y="893.7" text-anchor="middle" font-size="16" font-weight="bold">IMU</text>
+</g>
+<text x="298.8" y="962.5" text-anchor="middle" font-size="17">3 × AAA</text>
+<rect x="152.1" y="803.4" width="14.8" height="111.0" fill="#aeb4ba" stroke="#111" stroke-width="1.2" />
+<polygon points="141.0,803.4 178.0,803.4 166.9,814.5 152.1,814.5" fill="#aeb4ba" stroke="#111" stroke-width="1.2"/>
+<rect x="623.1" y="803.4" width="14.8" height="111.0" fill="#aeb4ba" stroke="#111" stroke-width="1.2" />
+<polygon points="612.0,803.4 649.0,803.4 637.9,814.5 623.1,814.5" fill="#aeb4ba" stroke="#111" stroke-width="1.2"/>
+<line x1="159.5" y1="888.5" x2="75.0" y2="985.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="75.0" cy="985.0" r="15" fill="#b00020"/>
+<circle cx="159.5" cy="888.5" r="3.5" fill="#b00020"/><text x="75.0" y="991.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">9</text>
+<line x1="247.0" y1="892.2" x2="40.0" y2="1040.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="40.0" cy="1040.0" r="15" fill="#b00020"/>
+<circle cx="247.0" cy="892.2" r="3.5" fill="#b00020"/><text x="40.0" y="1046.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">5</text>
+<line x1="361.7" y1="910.7" x2="440.0" y2="1085.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="440.0" cy="1085.0" r="15" fill="#b00020"/>
+<circle cx="361.7" cy="910.7" r="3.5" fill="#b00020"/><text x="440.0" y="1091.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">13</text>
+<line x1="295.1" y1="979.1" x2="110.0" y2="1070.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="110.0" cy="1070.0" r="15" fill="#b00020"/>
+<circle cx="295.1" cy="979.1" r="3.5" fill="#b00020"/><text x="110.0" y="1076.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">10</text>
+<line x1="395.0" y1="944.0" x2="395.0" y2="1050.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="395.0" cy="1050.0" r="15" fill="#b00020"/>
+<circle cx="395.0" cy="944.0" r="3.5" fill="#b00020"/><text x="395.0" y="1056.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">11</text>
+<line x1="539.3" y1="961.8" x2="690.0" y2="1070.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="690.0" cy="1070.0" r="15" fill="#b00020"/>
+<circle cx="539.3" cy="961.8" r="3.5" fill="#b00020"/><text x="690.0" y="1076.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">4</text>
+<line x1="80.5" y1="1136.4" x2="709.5" y2="1136.4" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="395.0" y="1129.4" text-anchor="middle" font-size="18">Ø 170</text>
+<line x1="80.5" y1="929.2" x2="80.5" y2="1143.8" stroke="#777" stroke-width="1" />
+<line x1="709.5" y1="929.2" x2="709.5" y2="1143.8" stroke="#777" stroke-width="1" />
+<line x1="409.8" y1="1106.8" x2="776.1" y2="1106.8" stroke="#777" stroke-width="1" />
+<line x1="731.7" y1="870.0" x2="776.1" y2="870.0" stroke="#777" stroke-width="1" />
+<line x1="765.0" y1="870.0" x2="765.0" y2="1106.8" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="783.0" y="994.4" text-anchor="middle" font-size="18">64</text>
+<line x1="683.6" y1="803.4" x2="683.6" y2="870.0" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="699.6" y="842.7" text-anchor="middle" font-size="18">18</text>
+<text x="800.0" y="668.0" text-anchor="start" font-size="21" font-weight="bold">C  Holzplatte von unten (Kuppel abgenommen)</text>
+<circle cx="1180.0" cy="1045.0" r="360.79999999999995" fill="#e8c48c"/>
+<circle cx="1180.0" cy="1045.0" r="348.49999999999994" fill="none" stroke="#1f5f99" stroke-width="2.2" stroke-dasharray="14 6"/>
+<circle cx="1180.0" cy="1045.0" r="301.34999999999997" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="18 5 4 5"/>
+<line x1="827.4" y1="1045.0" x2="1532.6" y2="1045.0" stroke="#111" stroke-width="1.2" stroke-dasharray="18 5 4 5"/>
+<line x1="1180.0" y1="1397.6" x2="1180.0" y2="692.4" stroke="#111" stroke-width="1.2" stroke-dasharray="18 5 4 5"/>
+<circle cx="1481.3" cy="1045.0" r="10.2" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="1330.7" cy="784.0" r="10.2" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="1029.3" cy="784.0" r="10.2" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="878.7" cy="1045.0" r="10.2" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="1029.3" cy="1306.0" r="10.2" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="1330.7" cy="1306.0" r="10.2" fill="#fff" stroke="#111" stroke-width="2"/>
+<rect x="1007.8" y="1069.6" width="344.4" height="164.0" fill="#e8c48c" stroke="#1f5f99" stroke-width="1.8" stroke-dasharray="10 5"/>
+<rect x="835.6" y="913.8" width="114.8" height="49.2" fill="none" stroke="#1f5f99" stroke-width="1.8" stroke-dasharray="10 5"/>
+<rect x="1009.9" y="858.5" width="340.3" height="159.9" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="1024.2" y="881.0" width="198.0" height="114.8" fill="#2f7d4f" stroke="#111" stroke-width="1.8" />
+<rect x="1020.1" y="922.0" width="24.6" height="32.8" fill="#9aa3ad" stroke="#111" stroke-width="1.8" />
+<rect x="1142.3" y="901.5" width="104.5" height="73.8" fill="#9aa3ad" stroke="#111" stroke-width="1.8" />
+<rect x="1278.4" y="920.0" width="57.4" height="36.9" fill="#f0a040" stroke="#111" stroke-width="1.8" />
+<rect x="1268.2" y="909.7" width="75.8" height="57.4" fill="#c9a0dc" stroke="#111" stroke-width="1.8" />
+<rect x="1009.9" y="1071.7" width="274.7" height="159.9" fill="#f5c242" stroke="#111" stroke-width="1.8" />
+<rect x="1253.8" y="1110.6" width="30.8" height="82.0" fill="#e8c48c" stroke="#111" stroke-width="1.2" />
+<rect x="1042.0" y="1077.8" width="210.3" height="147.6" fill="#6b4fa0" stroke="#111" stroke-width="1.8" />
+<path d="M1252 1139H1306V967H1248" fill="none" stroke="#111" stroke-width="2.4"/>
+<path d="M1252 1148H1301V975H1248" fill="none" stroke="#c00" stroke-width="2.4"/>
+<path d="M1252 1156H1296V984H1248" fill="none" stroke="#1a7f37" stroke-width="2.4"/>
+<path d="M1252 1164H1290V992H1248" fill="none" stroke="#0550ae" stroke-width="2.4"/>
+<circle cx="1025.2" cy="1212.1" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1025.2" cy="1091.1" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1269.2" cy="1212.1" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1269.2" cy="1091.1" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="1009.9" y1="1258.2" x2="1284.5" y2="1258.2" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="1121.2" y="1277.2" text-anchor="middle" font-size="18">67</text>
+<line x1="987.3" y1="1231.5" x2="987.3" y2="1071.7" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="971.3" y="1157.6" text-anchor="middle" font-size="18">39</text>
+<line x1="1009.9" y1="1231.5" x2="950.4" y2="1231.5" stroke="#111" stroke-width="1" />
+<line x1="1009.9" y1="1071.7" x2="950.4" y2="1071.7" stroke="#111" stroke-width="1" />
+<line x1="1009.9" y1="1233.6" x2="1009.9" y2="1266.4" stroke="#111" stroke-width="1" />
+<line x1="1284.5" y1="1233.6" x2="1284.5" y2="1266.4" stroke="#111" stroke-width="1" />
+<line x1="958.6" y1="1004.0" x2="958.6" y2="1045.0" stroke="#111" stroke-width="1.3" marker-end="url(#p)"/>
+<line x1="958.6" y1="1114.7" x2="958.6" y2="1071.7" stroke="#111" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="950.4" y="1064.7" text-anchor="end" font-size="18">6,5</text>
+<circle cx="1040.6" cy="1002.0" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1040.6" cy="874.9" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1327.6" cy="1002.0" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1327.6" cy="874.9" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<g fill="#fff">
+<text x="1098.0" y="942.5" text-anchor="middle" font-size="19" font-weight="bold">ESP32</text>
+<text x="1147.2" y="1143.4" text-anchor="middle" font-size="19" font-weight="bold">IMU (SEN0386)</text>
+<text x="1147.2" y="1168.0" text-anchor="middle" font-size="16">Beschriftung zum Holz</text>
+</g>
+<line x1="1009.9" y1="831.8" x2="1350.2" y2="831.8" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="1206.0" y="824.8" text-anchor="middle" font-size="18">83</text>
+<line x1="1009.9" y1="856.4" x2="1009.9" y2="823.6" stroke="#111" stroke-width="1" />
+<line x1="1350.2" y1="856.4" x2="1350.2" y2="823.6" stroke="#111" stroke-width="1" />
+<line x1="1372.7" y1="1018.4" x2="1372.7" y2="858.5" stroke="#111" stroke-width="1.3" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="1389.7" y="944.4" text-anchor="middle" font-size="18">39</text>
+<line x1="1352.2" y1="1018.4" x2="1417.8" y2="1018.4" stroke="#111" stroke-width="1" />
+<line x1="1352.2" y1="858.5" x2="1380.9" y2="858.5" stroke="#111" stroke-width="1" />
+<line x1="1405.5" y1="979.4" x2="1405.5" y2="1018.4" stroke="#111" stroke-width="1.3" marker-end="url(#p)"/>
+<line x1="1405.5" y1="1081.9" x2="1405.5" y2="1045.0" stroke="#111" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="1415.8" y="1037.6" text-anchor="start" font-size="18">6,5</text>
+<line x1="1337.7" y1="1314.0" x2="1390.7" y2="1376.0" stroke="#111" stroke-width="1.3" />
+<text x="1394.7" y="1388.0" text-anchor="start" font-size="18">6 × Ø 5, alle 60°</text>
+<line x1="1074.5" y1="1327.4" x2="1014.5" y2="1389.4" stroke="#111" stroke-width="1.3" />
+<text x="1008.5" y="1405.4" text-anchor="middle" font-size="18">Lochkreis Ø 147</text>
+<line x1="1057.0" y1="1209.0" x2="880.0" y2="1340.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="880.0" cy="1340.0" r="15" fill="#b00020"/>
+<circle cx="1057.0" cy="1209.0" r="3.5" fill="#b00020"/><text x="880.0" y="1346.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">5</text>
+<line x1="1270.2" y1="1221.3" x2="1480.0" y2="1290.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1480.0" cy="1290.0" r="15" fill="#b00020"/>
+<circle cx="1270.2" cy="1221.3" r="3.5" fill="#b00020"/><text x="1480.0" y="1296.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">13</text>
+<line x1="893.0" y1="938.4" x2="840.0" y2="835.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="840.0" cy="835.0" r="15" fill="#b00020"/>
+<circle cx="893.0" cy="938.4" r="3.5" fill="#b00020"/><text x="840.0" y="841.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">8</text>
+<line x1="1335.8" y1="917.9" x2="1500.0" y2="790.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1500.0" cy="790.0" r="15" fill="#b00020"/>
+<circle cx="1335.8" cy="917.9" r="3.5" fill="#b00020"/><text x="1500.0" y="796.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">12</text>
+<line x1="1253.8" y1="868.7" x2="1420.0" y2="730.0" stroke="#b00020" stroke-width="1.4" />
+<circle cx="1420.0" cy="730.0" r="15" fill="#b00020"/>
+<circle cx="1253.8" cy="868.7" r="3.5" fill="#b00020"/><text x="1420.0" y="736.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">3</text>
+<rect x="40" y="1225" width="720" height="295" fill="#fafafa" stroke="#111"/>
+<circle cx="62" cy="1252" r="14" fill="#b00020"/><text x="62" y="1258" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">1</text>
+<text x="84.0" y="1258.0" text-anchor="start" font-size="16.5">Holzplatte (ist der Deckel)</text>
+<circle cx="62" cy="1293" r="14" fill="#b00020"/><text x="62" y="1299" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">2</text>
+<text x="84.0" y="1299.0" text-anchor="start" font-size="16.5">Kuppel (3D-Druck)</text>
+<circle cx="62" cy="1334" r="14" fill="#b00020"/><text x="62" y="1340" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">3</text>
+<text x="84.0" y="1340.0" text-anchor="start" font-size="16.5">Träger, flach ans Holz geschraubt</text>
+<circle cx="62" cy="1375" r="14" fill="#b00020"/><text x="62" y="1381" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">4</text>
+<text x="84.0" y="1381.0" text-anchor="start" font-size="16.5">ESP32: Pins zum Holz, Chip zur Kuppel</text>
+<circle cx="62" cy="1416" r="14" fill="#b00020"/><text x="62" y="1422" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">5</text>
+<text x="84.0" y="1422.0" text-anchor="start" font-size="16.5">IMU: Beschriftung zum Holz</text>
+<circle cx="62" cy="1457" r="14" fill="#b00020"/><text x="62" y="1463" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">6</text>
+<text x="84.0" y="1463.0" text-anchor="start" font-size="16.5">Kabelbinder durch den Tunnel im Sockel</text>
+<circle cx="62" cy="1498" r="14" fill="#b00020"/><text x="62" y="1504" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">7</text>
+<text x="84.0" y="1504.0" text-anchor="start" font-size="16.5">USB-Anschluss zeigt zum Kabelkanal</text>
+<circle cx="425" cy="1252" r="14" fill="#b00020"/><text x="425" y="1258" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">8</text>
+<text x="447.0" y="1258.0" text-anchor="start" font-size="16.5">Kabelkanal nach außen</text>
+<circle cx="425" cy="1293" r="14" fill="#b00020"/><text x="425" y="1299" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">9</text>
+<text x="447.0" y="1299.0" text-anchor="start" font-size="16.5">Schraube 5 × 30, von oben (6 Stück)</text>
+<circle cx="425" cy="1334" r="14" fill="#b00020"/><text x="425" y="1340" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">10</text>
+<text x="447.0" y="1340.0" text-anchor="start" font-size="16.5">Batteriefach 3 × AAA, flach</text>
+<circle cx="425" cy="1375" r="14" fill="#b00020"/><text x="425" y="1381" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">11</text>
+<text x="447.0" y="1381.0" text-anchor="start" font-size="16.5">Mittelrippe, trägt die Last</text>
+<circle cx="425" cy="1416" r="14" fill="#b00020"/><text x="425" y="1422" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">12</text>
+<text x="447.0" y="1422.0" text-anchor="start" font-size="16.5">Step-up-Wandler auf 5 V</text>
+<circle cx="425" cy="1457" r="14" fill="#b00020"/><text x="425" y="1463" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">13</text>
+<text x="447.0" y="1463.0" text-anchor="start" font-size="16.5">IMU-Halterung, 4 × Schraube 3 × 20</text>
+<text x="800.0" y="1475.0" text-anchor="start" font-size="17">Zusammenbau: Holz umdrehen, Träger (3) anschrauben, ESP32 befestigen, IMU mit (13) anschrauben,</text>
+<text x="800.0" y="1499.0" text-anchor="start" font-size="17">verkabeln, Kuppel (2) darüberstülpen, umdrehen, 6 Schrauben (9) von oben eindrehen.</text>
+</svg>
